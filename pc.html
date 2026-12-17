@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ByteHouse Computer Store</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#14213d;--blue:#1d4ed8;--yellow:#ffc233;--line:#d5deea;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1728;--card:#18233a;--ink:#e8eefa;--blue:#3b6ef0;--line:#2c3a58;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Trebuchet MS",Verdana,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header,section,footer{padding:24px max(20px,calc((100% - 1000px)/2))}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;background:var(--card);border-bottom:4px solid var(--yellow)}
+nav a{color:var(--ink);margin-right:18px;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{background:var(--blue);color:#fff;padding-top:72px;padding-bottom:72px}
+.hero h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.15;max-width:16ch;margin-bottom:16px}
+.button{display:inline-block;margin-top:20px;background:var(--yellow);color:#14213d;border:0;border-radius:6px;padding:12px 24px;font:bold 1rem inherit;text-decoration:none;cursor:pointer}
+h2{margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.product{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.price{font-size:1.5rem;font-weight:bold;margin-top:10px}
+form{display:grid;gap:14px;max-width:480px}
+label{display:grid;gap:4px}
+input,select,textarea{width:100%;padding:10px;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px}
+form .button{margin-top:0;justify-self:start}
+footer{border-top:1px solid var(--line)}
+.pic{display:block;width:100%;height:120px;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <strong>ByteHouse Computers</strong>
+  <nav>
+    <a href="#products">Products</a>
+    <a href="#order">Order</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Computers for study, work and games</h1>
+  <p>Laptops, desktops and accessories, with free setup help.</p>
+  <a class="button" href="#products">See products</a>
+</section>
+
+<section id="products">
+  <h2>Products</h2>
+  <div class="grid">
+    <div class="product"><svg class="pic" viewBox="0 0 120 80" role="img" aria-label="Student Laptop" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="25" y="12" width="70" height="46" rx="4" fill="#3b82f6"/><path d="M12 62h96l-6 8H18z"/></svg><h3>Student Laptop</h3><p>14″ screen, 8 GB RAM, 256 GB SSD</p><p class="price">$399</p></div>
+    <div class="product"><svg class="pic" viewBox="0 0 120 80" role="img" aria-label="Office Desktop" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="10" y="10" width="72" height="46" rx="4" fill="#3b82f6"/><path d="M46 56v12M30 69h32"/><rect x="90" y="18" width="20" height="52" rx="3"/><path d="M95 27h10"/></svg><h3>Office Desktop</h3><p>Core i5, 16 GB RAM, 512 GB SSD</p><p class="price">$549</p></div>
+    <div class="product"><svg class="pic" viewBox="0 0 120 80" role="img" aria-label="Gaming PC" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="34" y="6" width="52" height="68" rx="5"/><circle cx="60" cy="28" r="12" fill="#ffc233"/><circle cx="60" cy="56" r="12" fill="#3b82f6"/></svg><h3>Gaming PC</h3><p>Ryzen 7, RTX graphics, 32 GB RAM</p><p class="price">$1,199</p></div>
+    <div class="product"><svg class="pic" viewBox="0 0 120 80" role="img" aria-label="Keyboard and Mouse" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="6" y="26" width="80" height="34" rx="5"/><path d="M14 36h64M14 44h64M26 52h40" stroke-dasharray="6 4"/><rect x="94" y="28" width="20" height="32" rx="10" fill="#ffc233"/><path d="M104 28v12"/></svg><h3>Keyboard and Mouse</h3><p>Wireless set with quiet keys</p><p class="price">$29</p></div>
+  </div>
+</section>
+
+<section id="order">
+  <h2>Order form</h2>
+  <!-- Replace action="#" with your server or form service address -->
+  <form action="#" method="post">
+    <label>Full name<input type="text" name="name" required></label>
+    <label>Phone number<input type="tel" name="phone" required></label>
+    <label>Product
+      <select name="product">
+        <option>Student Laptop</option>
+        <option>Office Desktop</option>
+        <option>Gaming PC</option>
+        <option>Keyboard and Mouse</option>
+      </select>
+    </label>
+    <label>Quantity<input type="number" name="quantity" min="1" value="1"></label>
+    <label>Message<textarea name="message" rows="4"></textarea></label>
+    <button class="button" type="submit">Send order</button>
+  </form>
+</section>
+
+<footer id="contact">
+  <p><strong>Contact us</strong></p>
+  <p>Phone: 000 000 000 | Email: hello@example.com</p>
+</footer>
+
+</body>
+</html>
